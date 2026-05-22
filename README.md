@@ -129,47 +129,6 @@ Tests:       106 passed, 106 total
 
 ---
 
-## 🌐 Deployment
-
-### Backend → Render
-
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy)
-
-1. Buat akun di [Render](https://render.com) (free tier, no credit card required)
-2. Klik **New +** → **Web Service**
-3. Hubungkan GitHub repo
-4. Pilih branch `main`
-5. Render akan otomatis mendeteksi `render.yaml`
-6. Atau manual:
-   - **Name**: `wes-chat-backend`
-   - **Environment**: `Node`
-   - **Build Command**: `npm install && npx prisma generate && npx prisma migrate deploy`
-   - **Start Command**: `npm start`
-7. Tambahkan environment variable di dashboard Render:
-   - `JWT_SECRET`: (generate random string)
-   - `CLIENT_URL`: `https://namaproject.vercel.app`
-   - `NODE_ENV`: `production`
-
-Backend akan tersedia di `https://namaproject.onrender.com`
-
-> ⚠️ Render free tier akan tidur setelah 15 menit idle. Butuh ~30 detik untuk bangun saat diakses pertama kali.
-
-### Frontend → Vercel
-
-[![Deploy to Vercel](https://vercel.com/button)](https://vercel.com/new)
-
-1. Buat akun di [Vercel](https://vercel.com) (free, no credit card required)
-2. Klik **Add New** → **Project**
-3. Import GitHub repo
-4. Pilih direktori `frontend` sebagai root project
-5. **Environment Variables**:
-   - `VITE_API_URL`: `https://namaproject.onrender.com/api`
-6. Deploy!
-
-Frontend akan tersedia di `https://namaproject.vercel.app`
-
----
-
 ## 📁 Struktur Folder
 
 ```
@@ -187,8 +146,7 @@ wes-chat-app/
 │   │   ├── integration.test.js
 │   │   └── unit/
 │   ├── .env
-│   ├── package.json
-│   └── render.yaml
+│   └── package.json
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
@@ -197,18 +155,10 @@ wes-chat-app/
 │   │   ├── services/
 │   │   ├── store/
 │   │   └── utils/
-│   ├── .env.production
-│   ├── package.json
-│   └── vercel.json
+│   └── package.json
 ├── .gitignore
 └── README.md
 ```
-
----
-
-## 📸 Screenshots
-
-> *Tambahkan screenshot aplikasi di sini*
 
 ---
 
